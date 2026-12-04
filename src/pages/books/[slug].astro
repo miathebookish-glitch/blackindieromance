@@ -50,19 +50,19 @@ const jsonLd = {
         <p class="hook" style="font-size:22px">{b.hook}</p>
         {b.teamTitle && <DisclosureLine team={true} />}
         <div class="entry-row">
-          <Heat level={b.heat} />
-          {b.ku && <span class="badge badge-ku">Read free in Kindle Unlimited</span>}
+          {b.heat && <Heat level={b.heat} />}
+          {b.ku && <span class="badge badge-ku">Read free in Kindle+</span>}
           {b.hea && <span class="badge badge-hea">HEA</span>}
         </div>
-        <div class="btn-row"><AmazonButton asin={b.asin} linkType={b.linkType} attributionUrl={b.attributionUrl} title={b.title} /></div>
+        <div class="btn-row"><AmazonButton asin={b.asin} linkType={b.linkType} attributionUrl={b.attributionUrl} title={b.title} author={b.author} /></div>
         <div class="prose"><Content /></div>
         {b.readerNote && <p class="reader-note">{b.readerNote}</p>}
         <dl class="facts">
           <dt>Tropes</dt><dd><TropeChips tropes={b.tropes} /></dd>
-          <dt>Heat</dt><dd>{b.heat}/5 · {heatName}</dd>
-          <dt>Content notes</dt><dd>{b.contentNotes.length ? b.contentNotes.join(', ') : 'None listed'}</dd>
+          {b.heat && <><dt>Heat</dt><dd>{b.heat}/5 · {heatName}</dd></>}
+          {b.contentNotes.length > 0 && <><dt>Content notes</dt><dd>{b.contentNotes.join(', ')}</dd></>}
           <dt>Ending</dt><dd>{b.hea ? 'Happily ever after' : 'Not a guaranteed HEA in this book'}</dd>
-          <dt>Kindle Unlimited</dt><dd>{b.ku ? 'Yes' : 'No'}</dd>
+          {b.ku && <><dt>Kindle+</dt><dd>Yes, at the time of writing</dd></>}
         </dl>
         {series.length > 1 && (
           <section aria-labelledby="series-heading" style="display:flex;flex-direction:column;gap:8px">

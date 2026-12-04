@@ -9,12 +9,24 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-type LinkBook = { asin: string; linkType: 'attribution' | 'associates'; attributionUrl?: string };
+type LinkBook = { asin?: string; title: string; author: string; linkType: 'attribution' | 'associates'; attributionUrl?: string };
 
-/** Amazon link for a book: Attribution URL for team titles, Associates tag for everyone else. */
+const tagReady = () => !!SITE.associatesTag && !/REPLACE/.test(SITE.associatesTag);
+
+/**
+ * Amazon link for a book. Team titles use their Attribution URL once it exists.
+ * Everyone else gets the Associates tag once the account is approved.
+ * With no ASIN, the link is a Kindle-store search for title + author.
+ */
 export function amazonUrl(b: LinkBook): string {
   if (b.linkType === 'attribution' && b.attributionUrl) return b.attributionUrl;
-  return `https://www.amazon.com/dp/${encodeURIComponent(b.asin)}?tag=${encodeURIComponent(SITE.associatesTag)}`;
+  const q = new URLSearchParams();
+  let base: string;
+  if (b.asin) base = `https://www.amazon.com/dp/${encodeURIComponent(b.asin)}`;
+  else { base = 'https://www.amazon.com/s'; q.set('k', `${b.title} ${b.author}`); q.set('i', 'digital-text'); }
+  if (b.linkType === 'associates' && tagReady()) q.set('tag', SITE.associatesTag);
+  const qs = q.toString();
+  return qs ? `${base}?${qs}` : base;
 }
 
 export function pinterestSaveUrl(pageUrl: string, imageUrl: string, description: string) {

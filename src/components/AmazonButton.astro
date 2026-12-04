@@ -1,12 +1,13 @@
 ---
 import { amazonUrl } from '../lib/util';
 interface Props {
-  asin: string;
+  asin?: string;
   linkType: 'attribution' | 'associates';
   attributionUrl?: string;
   title: string;
+  author: string;
   label?: string;
 }
-const { asin, linkType, attributionUrl, title, label = 'Read on Amazon' } = Astro.props;
+const { asin, linkType, attributionUrl, title, author, label = 'Find it on Amazon' } = Astro.props;
 ---
-<a class="btn btn-solid" href={amazonUrl({ asin, linkType, attributionUrl })} rel="sponsored nofollow" aria-label={`${label}: ${title}`}>{label}</a>
+<a class="btn btn-solid" href={amazonUrl({ asin, title, author, linkType, attributionUrl })} rel="sponsored nofollow" aria-label={`${label}: ${title}`}>{label}</a>

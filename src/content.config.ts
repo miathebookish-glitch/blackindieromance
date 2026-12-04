@@ -9,12 +9,14 @@ const books = defineCollection({
     author: z.string(),
     series: z.string().optional(),
     seriesOrder: z.number().optional(),
-    asin: z.string(),
+    // Optional. Without it the button links to an Amazon search for title + author.
+    asin: z.string().optional(),
     // attribution = team titles (Amazon Attribution link); associates = everyone else
     linkType: z.enum(['attribution', 'associates']),
     attributionUrl: z.string().url().optional(),
     ku: z.boolean().default(false),
-    heat: z.number().int().min(1).max(5),
+    // Optional. Only set when it comes from the author or a source we can cite.
+    heat: z.number().int().min(1).max(5).optional(),
     // Write tropes as an inline array: tropes: [bodyguard, slow burn]
     tropes: z.array(z.string()).min(1),
     hook: z.string(),
@@ -26,8 +28,6 @@ const books = defineCollection({
     hea: z.boolean().default(true),
     // Optional first-person note, ONLY when someone on the team has actually read it.
     readerNote: z.string().optional(),
-  }).refine((b) => b.linkType !== 'attribution' || !!b.attributionUrl, {
-    message: 'attributionUrl is required when linkType is attribution',
   }),
 });
 

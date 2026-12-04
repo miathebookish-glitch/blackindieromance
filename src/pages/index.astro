@@ -86,8 +86,8 @@ const jsonLd = {
           <p class="hook" style="font-size:21px">{featured.data.hook}</p>
           <TropeChips tropes={featured.data.tropes} max={3} />
           <div class="entry-row">
-            <Heat level={featured.data.heat} />
-            {featured.data.ku && <span class="badge badge-ku">Read free in Kindle Unlimited</span>}
+            {featured.data.heat && <Heat level={featured.data.heat} />}
+            {featured.data.ku && <span class="badge badge-ku">Read free in Kindle+</span>}
             {featured.data.hea && <span class="badge badge-hea">HEA</span>}
           </div>
           <div class="btn-row">

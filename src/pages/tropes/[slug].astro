@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 const { t } = Astro.props;
 const count = t.books.length + t.lists.length;
 ---
-<Base title={`${t.name} romance books by Black authors`} description={`Black romance novels with the ${t.name} trope, with heat level and Kindle Unlimited status for every pick.`} noindex={isThin(count)}>
+<Base title={`${t.name} romance books by Black authors`} description={`Black romance novels with the ${t.name} trope, with tropes and series order for every pick.`} noindex={isThin(count)}>
   <section class="wrap section">
     <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:16px"><ol><li><a href="/">Home</a></li><li><a href="/tropes/">Tropes</a></li><li>{t.name}</li></ol></nav>
     <h1 class="h1" style="margin-bottom:12px"><em>{t.name}</em> romance</h1>

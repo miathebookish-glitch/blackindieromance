@@ -24,12 +24,12 @@ const seriesLine = b.series ? `Book ${b.seriesOrder ?? ''} of ${b.series}`.repla
     {b.readerNote && <p class="reader-note">{b.readerNote}</p>}
     <TropeChips tropes={b.tropes} max={4} />
     <div class="entry-row">
-      <Heat level={b.heat} />
-      {b.ku && <span class="badge badge-ku">Read free in Kindle Unlimited</span>}
+      {b.heat && <Heat level={b.heat} />}
+      {b.ku && <span class="badge badge-ku">Read free in Kindle+</span>}
       {b.hea && <span class="badge badge-hea">HEA</span>}
     </div>
     <div class="entry-row">
-      <AmazonButton asin={b.asin} linkType={b.linkType} attributionUrl={b.attributionUrl} title={b.title} />
+      <AmazonButton asin={b.asin} linkType={b.linkType} attributionUrl={b.attributionUrl} title={b.title} author={b.author} />
       <a href={`/books/${book.id}/`} style="font-weight:700;font-size:15px">Book guide</a>
     </div>
   </div>

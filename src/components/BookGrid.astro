@@ -12,7 +12,7 @@ const { books } = Astro.props;
         <Cover title={b.data.title} author={b.data.author} series={b.data.series} cover={b.data.cover} seed={b.id} />
         <span style="font-family:var(--serif);font-size:20px;line-height:1.2">{b.data.title}</span>
         <span class="meta">{b.data.author}</span>
-        <Heat level={b.data.heat} label={false} size={14} />
+        {b.data.heat && <Heat level={b.data.heat} label={false} size={14} />}
       </a>
     </li>
   ))}

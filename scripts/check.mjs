@@ -28,6 +28,7 @@ for (const f of books) {
   if (/sample/i.test(val(s, 'author') ?? '') || /SAMPLE CONTENT/.test(readFileSync(join('src/content/books', f), 'utf8')))
     warnings.push(`Sample book still present: ${f}`);
   if (val(s, 'teamTitle') === 'true') teamTitles.push(title);
+  if (val(s, 'teamTitle') === 'true' && !val(s, 'attributionUrl')) warnings.push(`Team title has no Amazon Attribution URL yet: ${f}`);
   if (/REPLACE/.test(s)) warnings.push(`Placeholder link value in ${f}`);
 }
 for (const f of readdirSync('src/content/lists').filter((f) => f.endsWith('.md'))) {
